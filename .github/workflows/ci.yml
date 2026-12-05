@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build projects/CMake and examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            git \
+            libasound2-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libwayland-dev \
+            libx11-dev \
+            libxcursor-dev \
+            libxi-dev \
+            libxinerama-dev \
+            libxkbcommon-dev \
+            libxrandr-dev
+
+      # Building projects/CMake standalone also builds every source in examples/
+      # (BUILD_RRES_EXAMPLES is forced ON for a standalone build).
+      - name: Configure
+        run: |
+          cmake -S projects/CMake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_RRES_EXAMPLES=ON
+
+      - name: Build
+        run: cmake --build build --parallel "$(nproc)"
