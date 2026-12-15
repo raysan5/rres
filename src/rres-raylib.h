@@ -573,7 +573,7 @@ int UnpackResourceChunk(rresResourceChunk *chunk)
             };
             crypto_argon2_extras extras = { 0 };        // Extra parameters unused
 
-            void *workArea = RL_MALLOC(config.nb_blocks*1024);    // Key stretching work area
+            void *workArea = RL_CALLOC(config.nb_blocks*1024, 1); // Key stretching work area
 
             // Generate strong encryption key, generated from user password using Argon2i algorithm (256 bit)
             crypto_argon2(key, 32, workArea, config, inputs, extras);
@@ -648,7 +648,7 @@ int UnpackResourceChunk(rresResourceChunk *chunk)
             };
             crypto_argon2_extras extras = { 0 };        // Extra parameters unused
 
-            void *workArea = RL_MALLOC(config.nb_blocks*1024);    // Key stretching work area
+            void *workArea = RL_CALLOC(config.nb_blocks*1024, 1); // Key stretching work area
 
             // Generate strong encryption key, generated from user password using Argon2i algorithm (256 bit)
             crypto_argon2(key, 32, workArea, config, inputs, extras);
