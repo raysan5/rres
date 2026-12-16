@@ -254,6 +254,8 @@ Image LoadImageFromResource(rresResourceChunk chunk)
         // NOTE: Function checks internally if the file extension is supported to
         // properly load the data, if it fails it logs the result and image.data = NULL
         image = LoadImageFromMemory(GetFileExtension((char *)chunk.data.raw), (unsigned char *)data, dataSize);
+
+        RL_FREE(data);
     }
 
     return image;
@@ -298,6 +300,8 @@ Wave LoadWaveFromResource(rresResourceChunk chunk)
         // NOTE: Function checks internally if the file extension is supported to
         // properly load the data, if it fails it logs the result and wave.data = NULL
         wave = LoadWaveFromMemory(GetFileExtension((char *)chunk.data.raw), (unsigned char *)data, dataSize);
+
+        RL_FREE(data);
     }
 
     return wave;
@@ -853,6 +857,8 @@ static void *LoadDataFromResourceLink(rresResourceChunk chunk, unsigned int *siz
         if ((data != NULL) && (*size > 0)) RRES_LOG("RRES: %c%c%c%c: External linked file loaded successfully\n", chunk.info.type[0], chunk.info.type[1], chunk.info.type[2], chunk.info.type[3]);
     }
     else RRES_LOG("RRES: WARNING: [%s] Linked external file could not be found\n", linkFilePath);
+
+    RL_FREE(linkFilePath);
 
     return data;
 }
